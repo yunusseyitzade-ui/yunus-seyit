@@ -25,6 +25,8 @@ assets/             Logo, favicon, hero ve proje görselleri (SVG)
 
 Yeni proje: `js/data.js` → `PROJECTS` içine kayıt, `js/i18n.js` → TR ve EN için `project.<id>` (`tag`, `purpose`, `features`).
 
+Arka plan fotoğrafı: `assets/newyork.jpg` — Pedro Lastra, Unsplash.
+
 ## Yayınlama (GitHub Pages)
 
 1. Klasörü GitHub'a yükle.
