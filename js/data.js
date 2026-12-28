@@ -6,7 +6,6 @@ window.YS_DATA = {
   PROJECTS: [
     { id: "jarvis", name: "JARVIS", image: "assets/projects/jarvis.svg", tech: ["Python", "Local AI Model"], screenshots: [], github: "", demo: "" },
     { id: "user-manager", name: "User Manager", image: "assets/projects/user-manager.svg", tech: ["Python"], screenshots: [], github: "", demo: "" },
-    { id: "vibematch", name: "VibeMatch", image: "assets/projects/vibematch.svg", tech: [], screenshots: [], github: "", demo: "" },
     { id: "portfolio", name: "Portfolio", image: "assets/projects/portfolio.svg", tech: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], screenshots: [], github: "", demo: "" }
   ],
 

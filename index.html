@@ -24,7 +24,7 @@
 
   <header class="header glass">
     <a href="#home" class="brand"><img src="assets/logo.svg" alt="" width="38" height="38"><span>Yunus Seyit</span></a>
-    <nav class="menu" id="menu" data-i18n-aria="nav.main"><ul id="nav"><li><a href="#about" data-section="about" data-i18n="nav.about"></a></li><li><a href="#services" data-section="services" data-i18n="nav.services"></a></li><li><a href="#skills" data-section="skills" data-i18n="nav.skills"></a></li><li><a href="#cyber" data-section="cyber" data-i18n="nav.cyber"></a></li><li><a href="#projects" data-section="projects" data-i18n="nav.projects"></a></li><li><a href="#contact" data-section="contact" data-i18n="nav.contact"></a></li></ul></nav>
+    <nav class="menu" id="menu" data-i18n-aria="nav.main"><ul id="nav"><li><a href="#about" data-section="about" data-i18n="nav.about"></a></li><li><a href="#services" data-section="services" data-i18n="nav.services"></a></li><li><a href="#skills" data-section="skills" data-i18n="nav.skills"></a></li><li><a href="#cyber" data-section="cyber" data-i18n="nav.cyber"></a></li><li><a href="#software" data-section="software" data-i18n="nav.software"></a></li><li><a href="#projects" data-section="projects" data-i18n="nav.projects"></a></li><li><a href="#contact" data-section="contact" data-i18n="nav.contact"></a></li></ul></nav>
     <div class="lang" role="group" data-i18n-aria="lang.switch">
       <button type="button" class="lang__btn" data-lang="tr">TR</button><button type="button" class="lang__btn" data-lang="en">EN</button>
     </div>
@@ -33,11 +33,14 @@
   <div class="backdrop" id="backdrop" hidden></div>
 
   <main id="main">
-    <section id="home" class="hero container">
+    <section id="home" class="hero">
+      <img class="hero__art" src="assets/hero.svg" alt="" width="1600" height="1000">
+      <div class="hero__content container">
       <p class="eyebrow" data-i18n="hero.eyebrow"></p>
       <h1 data-i18n="hero.title"></h1>
       <p class="hero__desc" data-i18n="hero.desc"></p>
       <div class="actions"><a class="btn btn--primary" href="#projects" data-i18n="hero.cta1"></a><a class="btn" href="#contact" data-focus-form data-i18n="hero.cta2"></a></div>
+      </div>
     </section>
 
     <section id="about" class="section" aria-labelledby="aboutTitle"><div class="container"><div class="about glass reveal">
@@ -50,6 +53,8 @@
     <section id="skills" class="section" aria-labelledby="skillsTitle"><div class="container"><p class="eyebrow reveal" data-i18n="skills.eyebrow"></p><h2 id="skillsTitle" class="section-title reveal" data-i18n="skills.title"></h2><p class="section-intro reveal" data-i18n="skills.intro"></p><ul class="skills" id="skillsRoot"></ul><p class="muted learning" id="learning"></p></div></section>
 
     <section id="cyber" class="section" aria-labelledby="cyberTitle"><div class="container"><p class="eyebrow reveal" data-i18n="cyber.eyebrow"></p><h2 id="cyberTitle" class="section-title reveal" data-i18n="cyber.title"></h2><div id="cyberRoot"></div></div></section>
+
+    <section id="software" class="section" aria-labelledby="softwareTitle"><div class="container"><p class="eyebrow reveal" data-i18n="software.eyebrow"></p><h2 id="softwareTitle" class="section-title reveal" data-i18n="software.title"></h2><ul class="grid" id="softwareGrid"></ul></div></section>
 
     <section id="projects" class="section" aria-labelledby="projectsTitle"><div class="container"><p class="eyebrow reveal" data-i18n="projects.eyebrow"></p><h2 id="projectsTitle" class="section-title reveal" data-i18n="projects.title"></h2><div class="projects" id="projectsGrid"></div></div></section>
     <div class="container"><div class="cta glass reveal"><h2 data-i18n="cta2.title"></h2><a class="btn btn--primary" href="#contact" data-focus-form data-i18n="cta.button"></a></div></div>

@@ -68,6 +68,9 @@
       return '<div class="card glass reveal cyber--' + k + '"><span class="tag">' + esc(t("cyber." + k + ".tag")) + "</span><h3>" + esc(t("cyber." + k + ".title")) +
         "</h3><p>" + esc(t("cyber." + k + ".desc")) + "</p>" + extra + "</div>";
     }
+    $("#softwareGrid").innerHTML = t("software.list").map(function (s) {
+      return '<li class="card glass reveal"><h3>' + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></li>";
+    }).join("");
     $("#cyberRoot").innerHTML = '<h3 class="sub">' + esc(t("cyber.areas")) + '</h3><ul class="chips">' + items(t("cyber.areas.list")) + "</ul>" +
       '<div class="two">' + side("lab", "") + side("client", '<ul class="ticks">' + items(t("cyber.client.list")) + "</ul>") + "</div>" +
       '<div class="three">' + box("tools") + box("labs") + box("projects") + "</div>";
