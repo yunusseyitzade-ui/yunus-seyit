@@ -1,8 +1,8 @@
 # YUNUS SEYİT — Kişisel Yazılım Portföyü
 
-**Hayal et. Tasarla. İnşa et.**
+**Yazılım geliştirme ve dijital çözümler**
 
-Siyah & altın temalı, çift dilli (TR/EN), derleme gerektirmeyen statik portföy sitesi.
+Liquid Glass tasarımlı, çift dilli (TR/EN), derleme gerektirmeyen statik portföy sitesi.
 Saf HTML + CSS + JavaScript — `index.html` dosyasını çift tıklayarak bile açabilirsin.
 
 ## Yapı
@@ -17,20 +17,13 @@ js/main.js          Davranışlar (dil, menü, animasyonlar, form, proje pencere
 assets/             Logo, favicon, hero ve proje görselleri (SVG)
 ```
 
-## Önce bunları doldur (hiçbiri uydurma değildir; boşsa site dürüstçe "henüz eklenmedi" der)
+## Doldurulacak bilgiler
 
-1. **`js/config.js`** → `email`, `github`, `linkedin`, `siteUrl`, `profilePhoto`
-2. **İletişim formu** → [Formspree](https://formspree.io)'da ücretsiz form oluştur, verilen adresi `formEndpoint` alanına yapıştır.
-   Boşsa form *gönderilmez* ve ziyaretçiye bunun yapılandırılmadığı söylenir (e-posta tanımlıysa mailto bağlantısı sunulur).
-3. **`js/data.js`** → Her projeye `github` ve `demo` adreslerini ekle. Boş olanlar "yakında" olarak pasif görünür.
-4. **Yetenek seviyeleri** → `SKILLS.items` içindeki `level` alanı: `active` (aktif), `learning` (öğreniyorum), `goal` (hedefim). Kendi durumuna göre düzenle.
+1. `js/config.js` → `email`, `instagram`, `github`, `linkedin`, `siteUrl`, `profilePhoto`
+2. İletişim formu → [Formspree](https://formspree.io)'de Gmail adresinizle form açıp adresi `formEndpoint` alanına yazın. Şifre yazmayın.
+3. `js/data.js` → proje bağlantıları, ekran görüntüleri, siber güvenlik araçları/laboratuvarları/projeleri.
 
-## Yeni proje eklemek
-
-1. `assets/projects/` içine görsel koy.
-2. `js/data.js` → `PROJECTS` dizisine `{ id, image, tech, github, demo }` ekle.
-3. `js/i18n.js` → TR ve EN için `project.<id>.tagline` ve `project.<id>.desc` ekle.
-4. (İsteğe bağlı) Proje adı id'den farklıysa nesneye `name: "Adı"` ekle.
+Yeni proje: `js/data.js` → `PROJECTS` içine kayıt, `js/i18n.js` → TR ve EN için `project.<id>` (`tag`, `purpose`, `features`).
 
 ## Yayınlama (GitHub Pages)
 

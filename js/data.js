@@ -1,66 +1,30 @@
 /**
- * Yeni proje eklemek için PROJECTS dizisine bir nesne ekle — başka bir şey gerekmez.
- * github / demo alanları boşsa buton "yakında" olarak devre dışı görünür (sahte URL yok).
+ * Projeler ve beceriler. Metinleri js/i18n.js içindedir.
+ * Yalnızca gerçek çalışmaları ekleyin.
  */
 window.YS_DATA = {
   PROJECTS: [
-    {
-      id: "koyu-kahve",
-      image: "assets/projects/koyu-kahve.svg",
-      tech: ["QR Menu", "Order Management", "Admin Panel"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "jarvis",
-      image: "assets/projects/jarvis.svg",
-      tech: ["Python", "Local AI Model"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "vibematch",
-      image: "assets/projects/vibematch.svg",
-      tech: ["User Profiles", "Discovery", "Messaging"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "user-manager",
-      image: "assets/projects/user-manager.svg",
-      tech: ["Python"],
-      github: "",
-      demo: ""
-    }
+    { id: "jarvis", name: "JARVIS", image: "assets/projects/jarvis.svg", tech: ["Python", "Local AI Model"], screenshots: [], github: "", demo: "" },
+    { id: "user-manager", name: "User Manager", image: "assets/projects/user-manager.svg", tech: ["Python"], screenshots: [], github: "", demo: "" },
+    { id: "vibematch", name: "VibeMatch", image: "assets/projects/vibematch.svg", tech: [], screenshots: [], github: "", demo: "" },
+    { id: "portfolio", name: "Portfolio", image: "assets/projects/portfolio.svg", tech: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], screenshots: [], github: "", demo: "" }
   ],
 
-  /**
-   * Yetenek seviyeleri — burayı kendi durumuna göre düzenle.
-   * active: aktif kullandıkların | learning: öğrendiklerin | goal: uzmanlaşmayı hedeflediklerin
-   * (Yüzde ya da "uzman" ibaresi kullanılmaz.)
-   */
-  SKILLS: {
-    groups: ["languages", "web", "other"],
-    items: [
-      { name: "Python", group: "languages", level: "active" },
-      { name: "JavaScript", group: "languages", level: "active" },
-      { name: "SQL", group: "languages", level: "active" },
-      { name: "TypeScript", group: "languages", level: "learning" },
-      { name: "Java", group: "languages", level: "goal" },
-      { name: "C#", group: "languages", level: "goal" },
+  // level: "active" | "learning" | "" (seviye belirtilmez)
+  SKILLS: [
+    { name: "Python", badge: "Py", level: "active" },
+    { name: "JavaScript", badge: "JS", level: "active" },
+    { name: "HTML", badge: "<>", level: "active" },
+    { name: "CSS", badge: "{}", level: "active" },
+    { name: "Flask", badge: "Fl", level: "learning" },
+    { name: "SQL", badge: "SQL", level: "active" },
+    { name: "SQLite", badge: "SQ", level: "active" },
+    { name: "Git", badge: "Gt", level: "active" },
+    { name: "GitHub", badge: "GH", level: "active" },
+    { name: "Docker", badge: "Dk", level: "" }
+  ],
+  LEARNING: ["TypeScript", "React", "Node.js", "PostgreSQL"],
 
-      { name: "HTML5", group: "web", level: "active" },
-      { name: "CSS3", group: "web", level: "active" },
-      { name: "Flask", group: "web", level: "learning" },
-      { name: "React", group: "web", level: "learning" },
-      { name: "Node.js", group: "web", level: "learning" },
-      { name: "Django", group: "web", level: "goal" },
-
-      { name: "Git", group: "other", level: "active" },
-      { name: "GitHub", group: "other", level: "active" },
-      { name: "SQLite", group: "other", level: "active" },
-      { name: "PostgreSQL", group: "other", level: "learning" },
-      { name: "Flutter", group: "other", level: "goal" }
-    ]
-  }
+  // Gerçek bilgiler geldikçe doldurun. Boş listeler "yakında paylaşılacak" görünür.
+  CYBER: { tools: [], labs: [], projects: [] }
 };

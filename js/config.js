@@ -1,29 +1,18 @@
 /**
  * YUNUS SEYİT — Kişisel ayarlar
- * -----------------------------------------------------------------
- * Boş bıraktığın alanlar sitede "henüz eklenmedi" olarak görünür;
- * sahte bağlantı ya da çalışıyormuş gibi görünen form gösterilmez.
+ * Boş alanlar sitede "yakında eklenecek" yer tutucusu olarak görünür; sahte bağlantı gösterilmez.
+ * Bu dosya herkese açıktır: ŞİFRE veya gizli anahtar YAZMAYIN.
  */
 window.YS_CONFIG = {
-  // Kendi adresini yaz: "ornek@mail.com"
-  email: "",
+  email: "yunusseyitzade@gmail.com",  // İletişim bölümünde görünür
+  instagram: "",      // "https://instagram.com/kullaniciadi"
+  github: "",         // "https://github.com/kullaniciadi"
+  linkedin: "",       // "https://linkedin.com/in/kullaniciadi"
 
-  // Tam adresleri yaz: "https://github.com/kullaniciadi"
-  github: "",
-  linkedin: "",
-
-  /**
-   * İletişim formu servisi (ücretsiz seçenek: https://formspree.io).
-   * 1) Formspree'de hesap aç, yeni form oluştur.
-   * 2) Sana verilen adresi buraya yapıştır:
-   *    "https://formspree.io/f/xxxxxxxx"
-   * Boş bırakılırsa form gönderilmez; ziyaretçiye dürüstçe bilgi verilir.
-   */
+  // Formspree form adresi: "https://formspree.io/f/xxxxxxxx"
+  // Mesajlar Formspree hesabınızda tanımlı Gmail'e iletilir. Boşsa form gönderilmez.
   formEndpoint: "",
 
-  // Canlı site adresin (SEO / paylaşım kartları için). Örn: "https://yunusseyit.dev"
-  siteUrl: "",
-
-  // Kişisel fotoğraf: assets/profile.jpg dosyasını ekleyip yolunu yaz. Boşsa şık bir yer tutucu görünür.
-  profilePhoto: ""
+  siteUrl: "",        // Canlı site adresi
+  profilePhoto: ""    // Örn: "assets/profile.jpg"
 };

@@ -6,7 +6,7 @@
   "use strict";
 
   var CFG = window.YS_CONFIG || {};
-  var DATA = window.YS_DATA || { PROJECTS: [], SKILLS: { groups: [], items: [] } };
+  var DATA = window.YS_DATA;
   var DICT = window.YS_I18N;
   var DEFAULT_LANG = "tr";
 
@@ -22,6 +22,7 @@
 
   /* ---------- İkonlar ---------- */
   var ICONS = {
+    instagram: "M7.5 2h9A5.5 5.5 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2Zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z",
     mail: "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2 7.4 5.6L19.4 7H4.6ZM20 8.9l-8 6-8-6V17h16V8.9Z",
     github: "M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z",
     linkedin: "M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
@@ -35,139 +36,106 @@
     });
   }
 
-  /* ---------- Kanallar (e-posta, GitHub, LinkedIn) ---------- */
+  /* ---------- Kanallar ---------- */
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  function channels() {
-    var mail = (CFG.email || "").trim();
-    return [
-      { id: "email", label: "E-posta / Email", value: mail, href: mail ? "mailto:" + mail : "" },
-      { id: "github", label: "GitHub", value: safeUrl(CFG.github).replace(/^https?:\/\//i, ""), href: safeUrl(CFG.github) },
-      { id: "linkedin", label: "LinkedIn", value: safeUrl(CFG.linkedin).replace(/^https?:\/\//i, ""), href: safeUrl(CFG.linkedin) }
-    ];
-  }
-  var CH_ICON = { email: "mail", github: "github", linkedin: "linkedin" };
-
-  function renderSocial() {
-    $$("[data-social]").forEach(function (ul) {
-      ul.innerHTML = channels().map(function (c) {
-        if (c.href) {
-          var ext = c.id === "email" ? "" : ' target="_blank" rel="noopener noreferrer"';
-          return '<li><a href="' + esc(c.href) + '"' + ext + ' aria-label="' + esc(c.label) + '">' + icon(CH_ICON[c.id]) + "</a></li>";
-        }
-        return '<li><span role="img" aria-label="' + esc(c.label + " — " + t("contact.notSet")) + '" title="' +
-          esc(c.label + " — " + t("contact.notSet")) + '">' + icon(CH_ICON[c.id]) + "</span></li>";
-      }).join("");
-    });
-  }
-
   function renderChannels() {
-    $("#channelsList").innerHTML = channels().map(function (c) {
-      var inner = '<span class="channel__icon">' + icon(CH_ICON[c.id]) + "</span>" +
-        '<span><span class="channel__label">' + esc(c.label) + '</span><br><span class="channel__value">' +
-        esc(c.value || t("contact.notSet")) + "</span></span>";
-      if (c.href) {
-        var ext = c.id === "email" ? "" : ' target="_blank" rel="noopener noreferrer"';
-        return '<li><a class="channel" href="' + esc(c.href) + '"' + ext + ">" + inner + "</a></li>";
-      }
-      return '<li><div class="channel channel--off">' + inner + "</div></li>";
+    var mail = (CFG.email || "").trim();
+    var list = [["mail", "Gmail", mail ? "mailto:" + mail : ""], ["instagram", "Instagram", safeUrl(CFG.instagram)],
+      ["github", "GitHub", safeUrl(CFG.github)], ["linkedin", "LinkedIn", safeUrl(CFG.linkedin)]];
+    $("#channelsList").innerHTML = list.map(function (c) {
+      var inner = icon(c[0]) + "<span><b>" + c[1] + "</b><small>" + esc(c[2] ? c[2].replace(/^(mailto:|https?:\/\/)/i, "") : t("contact.soon")) + "</small></span>";
+      return c[2] ? '<li><a class="channel" href="' + esc(c[2]) + '"' + (c[0] === "mail" ? "" : ' target="_blank" rel="noopener noreferrer"') + '>' + inner + "</a></li>"
+        : '<li><div class="channel channel--off">' + inner + "</div></li>";
     }).join("");
   }
 
-  /* ---------- Yetenekler ---------- */
-  var BADGES = { HTML5: "H5", CSS3: "C3", "Node.js": "Nd", JavaScript: "JS", TypeScript: "TS", PostgreSQL: "Pg",
-    SQLite: "SQ", GitHub: "GH", Python: "Py", Django: "Dj", Flask: "Fl", React: "Re", Flutter: "Fu", Java: "Jv", Git: "Gt", SQL: "SQL", "C#": "C#" };
-  var LEVELS = ["active", "learning", "goal"];
-  var skillFilter = "all";
-
-  function renderSkills() {
-    var filters = $("#skillFilters");
-    var all = '<button type="button" class="chip-btn" data-filter="all" aria-pressed="' + (skillFilter === "all") + '">' + t("skills.filter.all") + "</button>";
-    filters.innerHTML = all + LEVELS.map(function (l) {
-      return '<button type="button" class="chip-btn" data-filter="' + l + '" aria-pressed="' + (skillFilter === l) + '"><span class="dot dot--' + l + '"></span>' + t("skills.level." + l) + "</button>";
+  /* ---------- İçerik ---------- */
+  function items(a) { return a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+  function renderContent() {
+    $("#servicesGrid").innerHTML = t("services.list").map(function (s, i) {
+      return '<li class="card glass reveal"><span class="num">0' + (i + 1) + "</span><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></li>";
     }).join("");
-
-    var html = DATA.SKILLS.groups.map(function (g) {
-      var items = DATA.SKILLS.items.filter(function (s) { return s.group === g; });
-      if (skillFilter !== "all") items = items.filter(function (s) { return s.level === skillFilter; });
-      if (!items.length) return "";
-      return '<div class="skill-group"><h3>' + esc(t("skills.group." + g)) + '</h3><ul class="skill-grid">' +
-        items.map(function (s, i) {
-          return '<li class="skill skill--' + s.level + ' reveal" style="--d:' + (i * 60) + 'ms">' +
-            '<span class="skill__badge" aria-hidden="true">' + esc(BADGES[s.name] || s.name.slice(0, 2)) + "</span>" +
-            '<span class="skill__name">' + esc(s.name) + "</span>" +
-            '<span class="skill__level"><span class="dot dot--' + s.level + '"></span>' + esc(t("skills.level." + s.level)) + "</span></li>";
-        }).join("") + "</ul></div>";
+    $("#skillsRoot").innerHTML = DATA.SKILLS.map(function (s) {
+      return '<li class="reveal"><button type="button" class="skill glass" data-skill="' + esc(s.name) + '" aria-haspopup="dialog"><span class="badge" aria-hidden="true">' +
+        esc(s.badge) + "</span><b>" + esc(s.name) + "</b><small>" + esc(t("level." + (s.level || "none"))) + "</small></button></li>";
     }).join("");
-    $("#skillsRoot").innerHTML = html;
-    observeReveals($("#skillsRoot"), true);
+    $("#learning").textContent = t("skills.learning") + " " + DATA.LEARNING.join(", ");
+    function box(key) {
+      var a = DATA.CYBER[key];
+      return '<div class="card glass reveal"><h3>' + esc(t("cyber." + key)) + "</h3>" + (a.length ? "<ul class=\"ticks\">" + items(a) + "</ul>" : "<p>" + esc(t("cyber.soon")) + "</p>") + "</div>";
+    }
+    function side(k, extra) {
+      return '<div class="card glass reveal cyber--' + k + '"><span class="tag">' + esc(t("cyber." + k + ".tag")) + "</span><h3>" + esc(t("cyber." + k + ".title")) +
+        "</h3><p>" + esc(t("cyber." + k + ".desc")) + "</p>" + extra + "</div>";
+    }
+    $("#cyberRoot").innerHTML = '<h3 class="sub">' + esc(t("cyber.areas")) + '</h3><ul class="chips">' + items(t("cyber.areas.list")) + "</ul>" +
+      '<div class="two">' + side("lab", "") + side("client", '<ul class="ticks">' + items(t("cyber.client.list")) + "</ul>") + "</div>" +
+      '<div class="three">' + box("tools") + box("labs") + box("projects") + "</div>";
+    $("#projectsGrid").innerHTML = DATA.PROJECTS.map(function (p) {
+      return '<article class="project glass reveal"><img src="' + esc(p.image) + '" alt="" width="800" height="500" loading="lazy"><div><h3>' + esc(p.name) +
+        "</h3><p>" + esc(t("project." + p.id).tag) + '</p><button type="button" class="btn" data-project="' + esc(p.id) + '" aria-haspopup="dialog">' + esc(t("projects.details")) +
+        '<span class="sr"> — ' + esc(p.name) + "</span></button></div></article>";
+    }).join("");
+    observeReveals(document);
   }
 
-  $("#skillFilters").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-filter]");
-    if (!b) return;
-    skillFilter = b.getAttribute("data-filter");
-    renderSkills();
-    var again = $('#skillFilters [data-filter="' + skillFilter + '"]');
-    if (again) again.focus();
+  /* ---------- Detay paneli (beceri ve proje) ---------- */
+  var panel = $("#panel"), current = null, closeTimer = null, opener = null;
+  function block(title, html) { return "<h4>" + esc(title) + "</h4>" + html; }
+  function para(x) { return "<p>" + esc(x) + "</p>"; }
+  function fillPanel() {
+    var html = "";
+    if (current.type === "skill") {
+      var d = t("skill." + current.id);
+      var rel = DATA.PROJECTS.filter(function (p) { return p.tech.indexOf(current.id) > -1; });
+      html = '<h3 id="panelTitle">' + esc(current.id) + "</h3>" + block(t("panel.what"), para(d[0])) + block(t("panel.build"), para(d[1])) +
+        block(t("panel.use"), para(d[2])) + block(t("panel.related"), rel.length ? '<div class="actions">' + rel.map(function (p) {
+          return '<button type="button" class="btn" data-project="' + esc(p.id) + '">' + esc(p.name) + "</button>";
+        }).join("") + "</div>" : para(t("panel.none")));
+    } else {
+      var p = DATA.PROJECTS.filter(function (x) { return x.id === current.id; })[0];
+      var info = t("project." + p.id);
+      var links = [[p.github, "projects.github"], [p.demo, "projects.demo"]].filter(function (l) { return safeUrl(l[0]); }).map(function (l) {
+        return '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(l[0]) + '">' + esc(t(l[1])) + "</a>";
+      }).join("");
+      html = '<img class="panel__img" src="' + esc(p.image) + '" alt=""><h3 id="panelTitle">' + esc(p.name) + "</h3>" + para(info.tag) +
+        block(t("projects.purpose"), para(info.purpose)) + block(t("projects.features"), '<ul class="ticks">' + items(info.features) + "</ul>") +
+        block(t("projects.tech"), p.tech.length ? '<ul class="chips">' + items(p.tech) + "</ul>" : para(t("projects.noTech"))) +
+        block(t("projects.shots"), p.screenshots.length ? p.screenshots.map(function (src) { return '<img class="panel__img" loading="lazy" alt="' + esc(p.name) + '" src="' + esc(src) + '">'; }).join("") : para(t("projects.noShots"))) +
+        '<div class="actions">' + links + "</div>";
+    }
+    $("#panelBody").innerHTML = html;
+  }
+  function openPanel(type, id, from) {
+    clearTimeout(closeTimer);
+    panel.classList.remove("is-closing");
+    current = { type: type, id: id };
+    fillPanel();
+    if (!panel.open) { opener = from; panel.showModal(); }
+    $(".panel__inner").scrollTop = 0;
+    $("#panelClose").focus();
+    document.documentElement.classList.add("no-scroll");
+  }
+  function closePanel() {
+    if (!panel.open) return;
+    panel.classList.add("is-closing");
+    closeTimer = setTimeout(function () {
+      panel.close(); panel.classList.remove("is-closing");
+    }, reduceMotion ? 0 : 280);
+  }
+  panel.addEventListener("close", function () {
+    current = null;
+    document.documentElement.classList.remove("no-scroll");
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
   });
-
-  /* ---------- Projeler ---------- */
-  function linkBtn(url, label, cls) {
-    if (url) return '<a class="btn btn--sm ' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
-    return '<span class="btn btn--sm btn--ghost is-disabled" aria-disabled="true" title="' + esc(t("projects.soon")) + '">' + esc(label) + "</span>";
-  }
-  function chipList(arr) { return arr.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
-
-  function renderProjects() {
-    $("#projectsGrid").innerHTML = DATA.PROJECTS.map(function (p, i) {
-      var name = p.name || nameFromId(p.id);
-      return '<article class="card reveal" style="--d:' + (i % 2) * 120 + 'ms">' +
-        '<div class="card__media"><img src="' + esc(p.image) + '" alt="' + esc(name + " — " + t("projects.imgAlt")) + '" width="800" height="500" loading="lazy"></div>' +
-        '<div class="card__body"><h3 class="card__title">' + esc(name) + "</h3>" +
-        '<p class="card__tagline">' + esc(t("project." + p.id + ".tagline")) + "</p>" +
-        '<p class="card__desc">' + esc(t("project." + p.id + ".desc")) + "</p>" +
-        '<ul class="chips">' + chipList(p.tech) + "</ul>" +
-        '<div class="card__actions">' +
-        '<button type="button" class="btn btn--sm btn--primary" data-project="' + esc(p.id) + '">' + esc(t("projects.details")) + "</button>" +
-        linkBtn(p.github, t("projects.github"), "btn--ghost") + linkBtn(p.demo, t("projects.demo"), "btn--ghost") +
-        "</div></div></article>";
-    }).join("");
-    observeReveals($("#projectsGrid"), true);
-  }
-
-  var NAMES = { "koyu-kahve": "Koyu Kahve", jarvis: "JARVIS", vibematch: "VibeMatch", "user-manager": "User Manager" };
-  function nameFromId(id) { return NAMES[id] || id; }
-
-  var modal = $("#projectModal");
-  var openProjectId = null;
-
-  function fillModal(id) {
-    var p = DATA.PROJECTS.filter(function (x) { return x.id === id; })[0];
-    if (!p) return;
-    var name = p.name || nameFromId(p.id);
-    $("#modalImg").src = p.image;
-    $("#modalImg").alt = name + " — " + t("projects.imgAlt");
-    $("#modalTitle").textContent = name;
-    $("#modalTagline").textContent = t("project." + id + ".tagline");
-    $("#modalDesc").textContent = t("project." + id + ".desc");
-    $("#modalTech").innerHTML = chipList(p.tech);
-    $("#modalActions").innerHTML = linkBtn(p.github, t("projects.github"), "btn--primary") + linkBtn(p.demo, t("projects.demo"), "btn--ghost");
-  }
-  function openModal(id) {
-    openProjectId = id;
-    fillModal(id);
-    if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
-    document.body.style.overflow = "hidden";
-  }
-  function closeModal() {
-    if (modal.open) modal.close();
-  }
-  modal.addEventListener("close", function () { openProjectId = null; document.body.style.overflow = ""; });
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-  $("#modalClose").addEventListener("click", closeModal);
-  $("#projectsGrid").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-project]");
-    if (b) openModal(b.getAttribute("data-project"));
+  panel.addEventListener("cancel", function (e) { e.preventDefault(); closePanel(); });
+  panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
+  $("#panelClose").addEventListener("click", closePanel);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-skill], [data-project]");
+    if (!b) return;
+    var skill = b.getAttribute("data-skill");
+    openPanel(skill ? "skill" : "project", skill || b.getAttribute("data-project"), b);
   });
 
   /* ---------- Fotoğraf ---------- */
@@ -179,7 +147,7 @@
     img.alt = t("about.photoAlt");
     img.onload = function () {
       var old = $("#photoFrame img.photo"); if (old) old.remove();
-      $("#photoFrame").insertBefore(img, $("#photoPlaceholder"));
+      $("#photoFrame").appendChild(img);
       $("#photoPlaceholder").hidden = true;
     };
     img.src = src; // yüklenemezse yer tutucu kalır
@@ -196,8 +164,8 @@
     $("#ogDesc").setAttribute("content", t("meta.description"));
     $$(".lang__btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     var photo = $("#photoFrame img.photo"); if (photo) photo.alt = t("about.photoAlt");
-    renderSocial(); renderChannels(); renderSkills(); renderProjects();
-    if (openProjectId) fillModal(openProjectId);
+    renderChannels(); renderContent();
+    if (current) fillPanel();
     revalidateErrors(); renderStatus();
   }
   function setLang(l) {
@@ -216,7 +184,6 @@
     if (site) {
       $("#canonical").setAttribute("href", site);
       var og = document.createElement("meta"); og.setAttribute("property", "og:url"); og.setAttribute("content", site); document.head.appendChild(og);
-      $('meta[property="og:image"]').setAttribute("content", site.replace(/\/$/, "") + "/assets/hero.svg");
     } else {
       var c = $("#canonical"); c.parentNode.removeChild(c);
     }
@@ -224,24 +191,24 @@
     try {
       var j = JSON.parse(ld.textContent);
       if (site) j.url = site;
-      var same = [CFG.github, CFG.linkedin].map(safeUrl).filter(Boolean);
+      var same = [CFG.instagram, CFG.github, CFG.linkedin].map(safeUrl).filter(Boolean);
       if (same.length) j.sameAs = same;
       ld.textContent = JSON.stringify(j);
     } catch (e) { /* yoksay */ }
   }
 
   /* ---------- Navigasyon ---------- */
-  var sidebar = $("#sidebar"), burger = $("#burger"), backdrop = $("#backdrop");
+  var sidebar = $("#menu"), burger = $("#burger"), backdrop = $("#backdrop");
   function setMenu(open) {
     sidebar.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
     backdrop.hidden = !open;
-    document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.classList.toggle("no-scroll", open);
   }
   burger.addEventListener("click", function () { setMenu(!sidebar.classList.contains("is-open")); });
   backdrop.addEventListener("click", function () { setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-  window.addEventListener("resize", function () { if (window.innerWidth > 960) setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1000) setMenu(false); });
 
   // Tüm iç bağlantılar için akıcı geçiş + menüyü kapat
   document.addEventListener("click", function (e) {
@@ -345,6 +312,9 @@
     el.className = "form__status" + (statusState ? " " + statusState.cls : "");
     if (!statusState) { el.textContent = ""; return; }
     el.textContent = t(statusState.key);
+    if (statusState.cls === "is-ok") {
+      el.insertAdjacentHTML("afterbegin", '<svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg>');
+    }
     if (statusState.mailto) {
       el.appendChild(document.createTextNode(" "));
       var a = document.createElement("a");
@@ -377,14 +347,13 @@
 
     var btn = $("#submitBtn");
     btn.disabled = true;
-    var label = btn.textContent;
     btn.textContent = t("contact.sending");
     setStatus(null);
 
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(Object.assign({ _subject: data.subject }, data))
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       form.reset();
@@ -395,38 +364,21 @@
     }).then(function () {
       btn.disabled = false;
       btn.textContent = t("contact.send");
-      void label;
     });
   });
 
   /* ---------- Açılış ---------- */
-  function hideLoader() {
-    var l = $("#loader");
-    if (!l || l.classList.contains("is-done")) return;
-    l.classList.add("is-done");
-    document.body.classList.remove("is-loading");
-    setTimeout(function () { l.parentNode && l.parentNode.removeChild(l); }, 900);
-  }
-
   function init() {
-    document.body.classList.add("is-loading");
     var saved = null;
     try { saved = localStorage.getItem("ys-lang"); } catch (e) { /* yoksay */ }
     if (saved && DICT[saved]) lang = saved;
     else if ((navigator.language || "tr").toLowerCase().indexOf("tr") !== 0) lang = "en";
-
     $("#year").textContent = new Date().getFullYear();
     setupSeo();
     setupPhoto();
     applyI18n();
-    observeReveals(document);
     setupScrollSpy();
     setupGlow();
-
-    var minWait = reduceMotion ? 0 : 900, start = Date.now();
-    function done() { setTimeout(hideLoader, Math.max(0, minWait - (Date.now() - start))); }
-    if (document.readyState === "complete") done(); else window.addEventListener("load", done);
-    setTimeout(hideLoader, 4000); // güvenlik
   }
 
   init();
