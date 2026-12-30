@@ -25,6 +25,7 @@ assets/             Logo, favicon, hero ve proje görselleri (SVG)
 
 Yeni proje: `js/data.js` → `PROJECTS` içine kayıt, `js/i18n.js` → TR ve EN için `project.<id>` (`tag`, `purpose`, `features`).
 
+Masa görseli: `assets/desk.webp` (3B olarak işlendi; ekranlardaki içerik örnektir).
 Arka plan fotoğrafı: `assets/newyork.jpg` — Pedro Lastra, Unsplash.
 
 ## Yayınlama (GitHub Pages)
