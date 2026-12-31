@@ -47,11 +47,11 @@ tr: {
   "project.jarvis": { tag: "Yapay zekâ destekli kişisel asistan", purpose: "Türkçe iletişim kurabilen bir asistan geliştirmek.", features: ["Türkçe iletişim", "Yerel yapay zekâ modeliyle çalışabilme"] },
   "project.user-manager": { tag: "Python ile kullanıcı yönetimi", purpose: "Kullanıcı kayıtlarını basit işlemlerle yönetmek.", features: ["Kullanıcı ekleme ve silme", "Arama ve listeleme"] },
   "project.portfolio": { tag: "Bu portföy sitesi", purpose: "Hizmetleri, becerileri ve projeleri tek yerde sunmak.", features: ["Türkçe ve İngilizce", "Mobil uyumlu cam tasarım", "Açılır detay panelleri"] },
-  "contact.eyebrow": "İletişim", "contact.title": "Projenizi anlatın", "contact.intro": "Formu doldurun, size e-posta ile dönüş yapalım.",
-  "contact.name": "Ad", "contact.email": "E-posta", "contact.subject": "Konu", "contact.message": "Mesaj", "contact.send": "Mesajı Gönder", "contact.sending": "Gönderiliyor…",
-  "contact.channels": "Bizi takip edin", "contact.soon": "Yakında eklenecek",
+  "contact.eyebrow": "İletişim", "contact.title": "Projenizi anlatın", "contact.name": "Ad", "contact.email": "E-posta", "contact.subject": "Konu", "contact.message": "Mesaj", "contact.send": "Mesajı Gönder", "contact.sending": "Gönderiliyor…",
+  "contact.soon": "Yakında eklenecek",
   "contact.required": "Bu alan zorunludur.", "contact.invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
   "contact.ok": "Teşekkürler! Mesajınız gönderildi.", "contact.err": "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.", "contact.notConfigured": "İletişim formu henüz etkin değil, mesajınız gönderilmedi.", "contact.useMailto": "E-posta uygulamasıyla gönder",
+  "contact.intro": "Size uygun yöntemi seçin ve bize ulaşın.", "contact.channels": "Doğrudan ulaşın", "contact.follow": "Bizi takip edin", "contact.sendEmail": "E-posta Gönder", "contact.whatsapp": "WhatsApp'tan Yaz", "contact.method": "İletişim yöntemi", "method.form": "Siteden gönder", "method.mail": "E-posta uygulamam", "method.whatsapp": "WhatsApp", "submit.form": "Mesajı Gönder", "submit.mail": "E-posta Uygulamasında Aç", "submit.whatsapp": "WhatsApp'ta Aç", "contact.mailOpened": "E-posta uygulamanız açılıyor. Mesaj henüz gönderilmedi; uygulamada Gönder'e basın.", "contact.waOpened": "WhatsApp açılıyor. Mesaj henüz gönderilmedi; WhatsApp'ta Gönder'e basın.", "contact.openWa": "Açılmadıysa buraya dokunun",
   "footer.rights": "Tüm hakları saklıdır."
 },
 en: {
@@ -102,11 +102,11 @@ en: {
   "project.jarvis": { tag: "AI-powered personal assistant", purpose: "To build an assistant that communicates in Turkish.", features: ["Turkish conversation", "Can run on a local AI model"] },
   "project.user-manager": { tag: "User management with Python", purpose: "To manage user records with simple operations.", features: ["Add and delete users", "Search and list"] },
   "project.portfolio": { tag: "This portfolio site", purpose: "To present services, skills and projects in one place.", features: ["Turkish and English", "Responsive glass design", "Detail panels"] },
-  "contact.eyebrow": "Contact", "contact.title": "Tell us about your project", "contact.intro": "Fill in the form and we will reply by email.",
-  "contact.name": "Name", "contact.email": "Email", "contact.subject": "Subject", "contact.message": "Message", "contact.send": "Send Message", "contact.sending": "Sending…",
-  "contact.channels": "Follow us", "contact.soon": "Coming soon",
+  "contact.eyebrow": "Contact", "contact.title": "Tell us about your project", "contact.name": "Name", "contact.email": "Email", "contact.subject": "Subject", "contact.message": "Message", "contact.send": "Send Message", "contact.sending": "Sending…",
+  "contact.soon": "Coming soon",
   "contact.required": "This field is required.", "contact.invalidEmail": "Please enter a valid email address.",
   "contact.ok": "Thank you! Your message has been sent.", "contact.err": "The message could not be sent. Please try again later.", "contact.notConfigured": "The contact form is not active yet, so your message was not sent.", "contact.useMailto": "Send with your email app",
+  "contact.intro": "Choose the method that suits you and get in touch.", "contact.channels": "Reach us directly", "contact.follow": "Follow us", "contact.sendEmail": "Send Email", "contact.whatsapp": "Message on WhatsApp", "contact.method": "Contact method", "method.form": "Send from site", "method.mail": "My email app", "method.whatsapp": "WhatsApp", "submit.form": "Send Message", "submit.mail": "Open in Email App", "submit.whatsapp": "Open in WhatsApp", "contact.mailOpened": "Your email app is opening. The message is not sent yet; press Send in the app.", "contact.waOpened": "WhatsApp is opening. The message is not sent yet; press Send in WhatsApp.", "contact.openWa": "Tap here if it did not open",
   "footer.rights": "All rights reserved."
 }
 };

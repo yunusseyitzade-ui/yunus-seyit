@@ -20,16 +20,8 @@
     return (DICT[lang] && DICT[lang][key]) || (DICT[DEFAULT_LANG] && DICT[DEFAULT_LANG][key]) || key;
   }
 
-  /* ---------- İkonlar ---------- */
-  var ICONS = {
-    instagram: "M7.5 2h9A5.5 5.5 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2Zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z",
-    mail: "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2 7.4 5.6L19.4 7H4.6ZM20 8.9l-8 6-8-6V17h16V8.9Z",
-    github: "M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z",
-    linkedin: "M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
-  };
-  function icon(name) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + ICONS[name] + '"/></svg>';
-  }
+  var SOCIAL = window.YS_SOCIAL;
+  var icon = SOCIAL.icon;
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -38,15 +30,31 @@
 
   /* ---------- Kanallar ---------- */
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  var EMAIL = (CFG.email || "").trim();
+  var WHATSAPP = SOCIAL.phone(CFG.whatsapp);
+  var ENDPOINT = safeUrl(CFG.formEndpoint);
+  function socialLinks() {
+    var cfg = CFG.social || {};
+    var list = SOCIAL.PLATFORMS.map(function (p) { return { id: p[0], name: p[1], url: SOCIAL.url(cfg[p[0]]) }; });
+    (CFG.otherSocial || []).forEach(function (o) { list.push({ id: "link", name: String(o.name || "Web"), url: SOCIAL.url(o.url) }); });
+    if (WHATSAPP) list.push({ id: "whatsapp", name: "WhatsApp", url: "https://wa.me/" + WHATSAPP });
+    return list.filter(function (s) { return s.url; });
+  }
+  var EXT = ' target="_blank" rel="noopener noreferrer"';
   function renderChannels() {
-    var mail = (CFG.email || "").trim();
-    var list = [["mail", "Gmail", mail ? "mailto:" + mail : ""], ["instagram", "Instagram", safeUrl(CFG.instagram)],
-      ["github", "GitHub", safeUrl(CFG.github)], ["linkedin", "LinkedIn", safeUrl(CFG.linkedin)]];
-    $("#channelsList").innerHTML = list.map(function (c) {
-      var inner = icon(c[0]) + "<span><b>" + c[1] + "</b><small>" + esc(c[2] ? c[2].replace(/^(mailto:|https?:\/\/)/i, "") : t("contact.soon")) + "</small></span>";
-      return c[2] ? '<li><a class="channel" href="' + esc(c[2]) + '"' + (c[0] === "mail" ? "" : ' target="_blank" rel="noopener noreferrer"') + '>' + inner + "</a></li>"
-        : '<li><div class="channel channel--off">' + inner + "</div></li>";
-    }).join("");
+    var links = socialLinks();
+    var html = "";
+    if (EMAIL) {
+      html += '<a class="channel" href="mailto:' + esc(EMAIL) + '">' + icon("mail") + "<span><b>Gmail</b><small>" + esc(EMAIL) + "</small></span></a>" +
+        '<a class="btn btn--primary wide" href="mailto:' + esc(EMAIL) + '">' + esc(t("contact.sendEmail")) + "</a>";
+    }
+    if (WHATSAPP) html += '<a class="btn wide btn--wa" href="https://wa.me/' + WHATSAPP + '"' + EXT + ">" + icon("whatsapp") + esc(t("contact.whatsapp")) + "</a>";
+    if (links.length) {
+      html += "<h4>" + esc(t("contact.follow")) + '</h4><ul class="socials">' + links.map(function (s) {
+        return '<li><a class="social" href="' + esc(s.url) + '" aria-label="' + esc(s.name) + '" title="' + esc(s.name) + '"' + EXT + ">" + icon(s.id) + "</a></li>";
+      }).join("") + "</ul>";
+    }
+    $("#channelsList").innerHTML = html;
   }
 
   /* ---------- İçerik ---------- */
@@ -167,7 +175,7 @@
     $("#ogDesc").setAttribute("content", t("meta.description"));
     $$(".lang__btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     var photo = $("#photoFrame img.photo"); if (photo) photo.alt = t("about.photoAlt");
-    renderChannels(); renderContent();
+    renderChannels(); renderMethods(); renderContent();
     if (current) fillPanel();
     revalidateErrors(); renderStatus();
   }
@@ -194,7 +202,7 @@
     try {
       var j = JSON.parse(ld.textContent);
       if (site) j.url = site;
-      var same = [CFG.instagram, CFG.github, CFG.linkedin].map(safeUrl).filter(Boolean);
+      var same = socialLinks().filter(function (s) { return s.id !== "whatsapp"; }).map(function (s) { return s.url; });
       if (same.length) j.sameAs = same;
       ld.textContent = JSON.stringify(j);
     } catch (e) { /* yoksay */ }
@@ -284,7 +292,7 @@
   var form = $("#contactForm");
   var FIELDS = ["name", "email", "subject", "message"];
   var errorKeys = {};          // alan -> çeviri anahtarı
-  var statusState = null;      // { key, cls, mailto }
+  var statusState = null;      // { key, cls, link }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function showFieldError(f, key) {
@@ -309,7 +317,25 @@
     el.addEventListener("input", function () { if (errorKeys[f]) showFieldError(f, check(f)); });
   });
 
-  function setStatus(key, cls, mailto) { statusState = key ? { key: key, cls: cls, mailto: mailto || "" } : null; renderStatus(); }
+  /* Ziyaretçinin seçebileceği yöntemler: yalnızca gerçekten çalışanlar listelenir */
+  var METHODS = [ENDPOINT && "form", EMAIL && "mail", WHATSAPP && "whatsapp"].filter(Boolean);
+  var method = METHODS[0] || "";
+  var sending = false;
+  function renderMethods() {
+    $("#methods").hidden = !METHODS.length;
+    $("#methodList").innerHTML = METHODS.map(function (k) {
+      return '<label class="method"><input type="radio" name="_method" value="' + k + '"' + (k === method ? " checked" : "") + "><span>" + esc(t("method." + k)) + "</span></label>";
+    }).join("");
+    renderSubmit();
+  }
+  function renderSubmit() {
+    var btn = $("#submitBtn");
+    btn.disabled = sending || !method;
+    btn.textContent = t(sending ? "contact.sending" : "submit." + (method || "form"));
+  }
+  $("#methodList").addEventListener("change", function (e) { method = e.target.value; setStatus(null); renderSubmit(); });
+
+  function setStatus(key, cls, link) { statusState = key ? { key: key, cls: cls, link: link || null } : null; renderStatus(); }
   function renderStatus() {
     var el = $("#formStatus");
     el.className = "form__status" + (statusState ? " " + statusState.cls : "");
@@ -318,23 +344,26 @@
     if (statusState.cls === "is-ok") {
       el.insertAdjacentHTML("afterbegin", '<svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg>');
     }
-    if (statusState.mailto) {
+    if (statusState.link) {
       el.appendChild(document.createTextNode(" "));
       var a = document.createElement("a");
-      a.href = statusState.mailto;
-      a.textContent = t("contact.useMailto");
+      a.href = statusState.link.href;
+      if (/^https/.test(a.href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      a.textContent = t(statusState.link.label);
       el.appendChild(a);
     }
   }
-  function mailtoFor(d) {
-    var mail = (CFG.email || "").trim();
-    if (!mail) return "";
-    return "mailto:" + mail + "?subject=" + encodeURIComponent(d.subject) +
-      "&body=" + encodeURIComponent(d.message + "\n\n— " + d.name + " (" + d.email + ")");
+  function body(d) { return d.message + "\n\n— " + d.name + " (" + d.email + ")"; }
+  function mailLink(d) {
+    return EMAIL ? { href: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(body(d)), label: "contact.useMailto" } : null;
+  }
+  function waLink(d) {
+    return { href: "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(d.subject + "\n\n" + body(d)), label: "contact.openWa" };
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending || !method) return;
     var firstBad = null;
     FIELDS.forEach(function (f) { var k = check(f); showFieldError(f, k); if (k && !firstBad) firstBad = f; });
     if (firstBad) { $("#f-" + firstBad).focus(); setStatus(null); return; }
@@ -342,31 +371,45 @@
     var data = {};
     FIELDS.forEach(function (f) { data[f] = $("#f-" + f).value.trim(); });
 
+    // Uygulama açan yöntemlerde mesaj henüz gönderilmiş sayılmaz; form silinmez
+    if (method === "mail") {
+      var m = mailLink(data);
+      setStatus("contact.mailOpened", "is-info", m);
+      window.location.href = m.href;
+      return;
+    }
+    if (method === "whatsapp") {
+      var w = waLink(data);
+      setStatus("contact.waOpened", "is-info", w);
+      window.open(w.href, "_blank", "noopener");
+      return;
+    }
+
     // Bot tuzağı doluysa sessizce başarılı gibi davran (bota bilgi verme)
     if (form.elements._gotcha && form.elements._gotcha.value) { form.reset(); setStatus("contact.ok", "is-ok"); return; }
 
-    var endpoint = safeUrl(CFG.formEndpoint);
-    if (!endpoint) { setStatus("contact.notConfigured", "is-error", mailtoFor(data)); return; }
-
-    var btn = $("#submitBtn");
-    btn.disabled = true;
-    btn.textContent = t("contact.sending");
+    sending = true;
+    renderSubmit();
     setStatus(null);
 
-    fetch(endpoint, {
+    fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(Object.assign({ _subject: data.subject }, data))
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json().catch(function () { return {}; });
+    }).then(function (json) {
+      // Bazı servisler hatayı 200 yanıtı içinde bildirir
+      if (String(json.success) === "false" || json.ok === false) throw new Error("rejected");
       form.reset();
       FIELDS.forEach(function (f) { showFieldError(f, null); });
       setStatus("contact.ok", "is-ok");
     }).catch(function () {
-      setStatus("contact.err", "is-error", mailtoFor(data));
+      setStatus("contact.err", "is-error", mailLink(data));
     }).then(function () {
-      btn.disabled = false;
-      btn.textContent = t("contact.send");
+      sending = false;
+      renderMethods();
     });
   });
 

@@ -63,15 +63,16 @@
       <p class="cta-line reveal" data-i18n="cta3.title"></p>
       <div class="contact">
         <form class="form glass reveal" id="contactForm" novalidate>
+          <fieldset class="methods" id="methods"><legend data-i18n="contact.method"></legend><div id="methodList"></div></fieldset>
           <div class="field"><label for="f-name" data-i18n="contact.name"></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="e-name"><p class="field__error" id="e-name" role="alert"></p></div>
           <div class="field"><label for="f-email" data-i18n="contact.email"></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="e-email"><p class="field__error" id="e-email" role="alert"></p></div>
           <div class="field"><label for="f-subject" data-i18n="contact.subject"></label><input id="f-subject" name="subject" type="text" autocomplete="off" required maxlength="150" aria-describedby="e-subject"><p class="field__error" id="e-subject" role="alert"></p></div>
           <div class="field"><label for="f-message" data-i18n="contact.message"></label><textarea id="f-message" name="message" rows="6" required maxlength="3000" aria-describedby="e-message"></textarea><p class="field__error" id="e-message" role="alert"></p></div>
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-          <button type="submit" class="btn btn--primary" id="submitBtn" data-i18n="contact.send"></button>
+          <button type="submit" class="btn btn--primary" id="submitBtn"></button>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
-        <aside class="channels glass reveal"><h3 data-i18n="contact.channels"></h3><ul id="channelsList"></ul></aside>
+        <aside class="channels glass reveal"><h3 data-i18n="contact.channels"></h3><div id="channelsList"></div></aside>
       </div>
     </div></section>
   </main>
@@ -86,6 +87,7 @@
   </dialog>
 
   <script src="js/config.js"></script>
+  <script src="js/social.js"></script>
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>

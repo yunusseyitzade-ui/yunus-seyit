@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site ayarları</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>.wrap{width:min(720px,100% - 24px);margin:24px auto;padding:24px 18px}.wrap h1{font-size:1.9rem}.wrap h2{font-size:1.15rem;margin:26px 0 12px}.row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;margin-bottom:8px}.row input{min-width:0}.wrap input{width:100%;font:inherit;font-size:16px;color:var(--text);background:rgba(3,8,18,.6);border:1px solid var(--line);border-radius:14px;padding:11px 14px}@media(max-width:560px){.row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <main class="wrap glass">
+    <h1>Site ayarları</h1>
+    <p class="muted">Alanları doldurun, <b>config.js indir</b> düğmesine basın ve dosyayı GitHub'daki <b>js</b> klasörüne yükleyin. Bu sayfa siteyi kendisi değiştirmez. Boş alanlar sitede görünmez.</p>
+    <form id="f" autocomplete="off">
+      <h2>İletişim</h2><div id="main"></div>
+      <h2>Sosyal medya</h2><div id="social"></div>
+      <h2>Diğer platformlar</h2><div id="others"></div>
+      <button type="button" class="btn" id="add">+ Platform ekle</button>
+      <p id="msg" class="form__status" role="status"></p>
+      <div class="actions"><button type="submit" class="btn btn--primary">config.js indir</button><button type="button" class="btn" id="copy">Kopyala</button></div>
+    </form>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
