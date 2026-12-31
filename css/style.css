@@ -214,13 +214,5 @@ a.channel:hover { background: rgba(255,255,255,.08); }
 .form__status.is-info { color: var(--a); }
 .wide { width: 100%; margin-top: 10px; gap: 10px; }
 .btn--wa svg { width: 20px; height: 20px; fill: #5ee6a8; }
-.channels h4 { margin: 22px 0 10px; font-size: .9rem; color: var(--dim); }
-.socials { display: flex; flex-wrap: wrap; gap: 10px; }
-.channels .socials li + li { margin-top: 0; }
-.social { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 17px; border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
-  transition: transform .3s var(--ease), box-shadow .3s, background .3s; }
-.social svg { width: 22px; height: 22px; fill: var(--text); }
-.social:hover { transform: translateY(-4px); background: var(--grad); box-shadow: 0 10px 26px rgba(122,162,255,.35); }
-.social:hover svg { fill: var(--bg); }
-.social:active { transform: scale(.93); }
+.accounts { margin-top: 14px; }
+.channel:hover svg { transform: scale(1.15); } .channel svg { transition: transform .3s var(--ease); } .channel:active { transform: scale(.98); }

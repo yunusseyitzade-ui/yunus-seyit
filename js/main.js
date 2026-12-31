@@ -30,30 +30,24 @@
 
   /* ---------- Kanallar ---------- */
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  var EMAIL = (CFG.email || "").trim();
-  var WHATSAPP = SOCIAL.phone(CFG.whatsapp);
+  var ACCOUNTS = (window.YS_ACCOUNTS || []).filter(function (a) { return a.active !== false; }).map(function (a) {
+    return { platform: SOCIAL.platform(a.platform)[0], name: String(a.name || ""), url: SOCIAL.href(a) };
+  }).filter(function (a) { return a.url; });
+  // Form ve hızlı düğmeler, listedeki ilk etkin Gmail ve WhatsApp hesabını kullanır
+  function first(id) { return ACCOUNTS.filter(function (a) { return a.platform === id; })[0]; }
+  var EMAIL = first("gmail") ? first("gmail").url.slice(7) : "";
+  var WHATSAPP = first("whatsapp") ? first("whatsapp").url.replace("https://wa.me/", "") : "";
   var ENDPOINT = safeUrl(CFG.formEndpoint);
-  function socialLinks() {
-    var cfg = CFG.social || {};
-    var list = SOCIAL.PLATFORMS.map(function (p) { return { id: p[0], name: p[1], url: SOCIAL.url(cfg[p[0]]) }; });
-    (CFG.otherSocial || []).forEach(function (o) { list.push({ id: "link", name: String(o.name || "Web"), url: SOCIAL.url(o.url) }); });
-    if (WHATSAPP) list.push({ id: "whatsapp", name: "WhatsApp", url: "https://wa.me/" + WHATSAPP });
-    return list.filter(function (s) { return s.url; });
-  }
   var EXT = ' target="_blank" rel="noopener noreferrer"';
   function renderChannels() {
-    var links = socialLinks();
     var html = "";
-    if (EMAIL) {
-      html += '<a class="channel" href="mailto:' + esc(EMAIL) + '">' + icon("mail") + "<span><b>Gmail</b><small>" + esc(EMAIL) + "</small></span></a>" +
-        '<a class="btn btn--primary wide" href="mailto:' + esc(EMAIL) + '">' + esc(t("contact.sendEmail")) + "</a>";
-    }
+    if (EMAIL) html += '<a class="btn btn--primary wide" href="mailto:' + esc(EMAIL) + '">' + esc(t("contact.sendEmail")) + "</a>";
     if (WHATSAPP) html += '<a class="btn wide btn--wa" href="https://wa.me/' + WHATSAPP + '"' + EXT + ">" + icon("whatsapp") + esc(t("contact.whatsapp")) + "</a>";
-    if (links.length) {
-      html += "<h4>" + esc(t("contact.follow")) + '</h4><ul class="socials">' + links.map(function (s) {
-        return '<li><a class="social" href="' + esc(s.url) + '" aria-label="' + esc(s.name) + '" title="' + esc(s.name) + '"' + EXT + ">" + icon(s.id) + "</a></li>";
-      }).join("") + "</ul>";
-    }
+    html += '<ul class="accounts">' + ACCOUNTS.map(function (a) {
+      var label = a.platform === "other" ? "Web" : SOCIAL.platform(a.platform)[1];
+      return '<li><a class="channel" href="' + esc(a.url) + '"' + (/^mailto:/.test(a.url) ? "" : EXT) + ">" + icon(a.platform) +
+        "<span><b>" + esc(a.name || label) + "</b><small>" + esc(label) + "</small></span></a></li>";
+    }).join("") + "</ul>";
     $("#channelsList").innerHTML = html;
   }
 
@@ -202,7 +196,7 @@
     try {
       var j = JSON.parse(ld.textContent);
       if (site) j.url = site;
-      var same = socialLinks().filter(function (s) { return s.id !== "whatsapp"; }).map(function (s) { return s.url; });
+      var same = ACCOUNTS.filter(function (a) { return a.platform !== "whatsapp" && safeUrl(a.url); }).map(function (a) { return a.url; });
       if (same.length) j.sameAs = same;
       ld.textContent = JSON.stringify(j);
     } catch (e) { /* yoksay */ }

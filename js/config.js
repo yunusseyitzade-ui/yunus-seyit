@@ -1,24 +1,10 @@
 /**
- * YUNUS SEYİT — Ayarlar (merkezi dosya)
- * Kolay yol: ayarlar.html sayfasını açın, alanları doldurun, yeni config.js dosyasını indirin.
- * Boş bırakılan hiçbir şey sitede gösterilmez.
- * Bu dosya herkese açıktır: ŞİFRE veya gizli anahtar YAZMAYIN.
+ * YUNUS SEYİT — Site ayarları. İletişim hesapları yonetim.html panelinden yönetilir.
+ * Bu dosya herkese açıktır: ŞİFRE, erişim anahtarı veya gizli bilgi YAZMAYIN.
  */
 window.YS_CONFIG = {
-  "email": "yunusseyitzade@gmail.com",
-  "whatsapp": "",
-  "social": {
-    "instagram": "",
-    "facebook": "",
-    "x": "",
-    "linkedin": "",
-    "github": "",
-    "youtube": "",
-    "tiktok": "",
-    "telegram": ""
-  },
-  "otherSocial": [],
-  "formEndpoint": "",
-  "siteUrl": "",
-  "profilePhoto": ""
+  repo: { owner: "yunusseyitzade-ui", name: "yunus-seyit", branch: "main" }, // panelin kaydettiği yer
+  formEndpoint: "",   // "https://formspree.io/f/xxxxxxxx"
+  siteUrl: "",
+  profilePhoto: ""    // Örn: "assets/profile.jpg"
 };

@@ -17,15 +17,15 @@ js/main.js          Davranışlar (dil, menü, animasyonlar, form, proje pencere
 assets/             Logo, favicon, hero ve proje görselleri (SVG)
 ```
 
-## Sosyal medya ve iletişim ayarları
+## İletişim hesapları (yönetim paneli)
 
-1. Sitenizde `.../ayarlar.html` sayfasını açın.
-2. Alanları doldurun ve **config.js indir**'e basın.
-3. GitHub'da `js` klasörüne girin → **Add file → Upload files** → yeni `config.js` → **Commit changes**.
+Site adresinin sonuna `yonetim.html` yazın.
 
-Boş alanlar gösterilmez. Listede olmayan platformlar için **Platform ekle** kullanın. Şifre veya API anahtarı yazmayın.
+İlk kurulum: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
+Repository access: yalnızca `yunus-seyit`. Permissions → Contents: **Read and write**. Bir son kullanma tarihi seçin.
+Anahtarı yalnızca panele yapıştırın; dosyaya yazmayın, kimseye göndermeyin.
 
-Form için [Formspree](https://formspree.io)'de Gmail adresinizle form oluşturup `https://formspree.io/f/...` adresini **Form servisi adresi** alanına yazın. Boşsa "Siteden gönder" seçeneği gizlenir.
+Form için Formspree adresi `js/config.js` → `formEndpoint` alanına yazılır.
 
 `js/data.js`: proje bağlantıları, ekran görüntüleri, siber güvenlik araçları ve laboratuvarları.
 

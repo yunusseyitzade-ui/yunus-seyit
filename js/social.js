@@ -1,6 +1,6 @@
 /**
  * Platform listesi, ikonlar ve bağlantı kontrolü. Site ve ayarlar.html birlikte kullanır.
- * Hesap eklemek için bu dosyayı değil js/config.js dosyasını düzenleyin.
+ * Hesap eklemek için kod düzenlemeyin; yonetim.html panelini kullanın.
  * Marka ikonları: Simple Icons (CC0).
  */
 (function () {
@@ -18,10 +18,14 @@
   "mail": "M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2 7.4 5.6L19.4 7H4.6ZM20 8.9l-8 6-8-6V17h16V8.9Z",
   "link": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.900 8ZM12 4c.8 1.2 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4ZM4.300 14a8 8 0 0 1 0-4h3.400a16.500 16.500 0 0 0 0 4H4.300Zm.8 2H8c.3 1.300.8 2.500 1.400 3.600A8 8 0 0 1 5.100 16ZM8 8H5.100a8 8 0 0 1 4.300-3.600C8.800 5.500 8.300 6.700 8 8Zm4 12c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4Zm2.300-6H9.700a14.700 14.700 0 0 1 0-4h4.600a14.700 14.700 0 0 1 0 4Zm.3 5.600c.6-1.100 1.100-2.300 1.400-3.600h2.900a8 8 0 0 1-4.300 3.600ZM16.400 14a16.500 16.500 0 0 0 0-4h3.400a8 8 0 0 1 0 4h-3.400Z"
 };
+  // [kimlik, görünen ad, kullanıcı adından bağlantı üretmek için kök adres]
   var PLATFORMS = [
-    ["instagram", "Instagram"], ["facebook", "Facebook"], ["x", "X (Twitter)"], ["linkedin", "LinkedIn"], ["github", "GitHub"],
-    ["youtube", "YouTube"], ["tiktok", "TikTok"], ["telegram", "Telegram"]
+    ["instagram", "Instagram", "https://instagram.com/"], ["gmail", "Gmail", ""], ["whatsapp", "WhatsApp", ""],
+    ["facebook", "Facebook", "https://facebook.com/"], ["x", "X (Twitter)", "https://x.com/"], ["linkedin", "LinkedIn", "https://linkedin.com/in/"],
+    ["github", "GitHub", "https://github.com/"], ["youtube", "YouTube", "https://youtube.com/@"], ["tiktok", "TikTok", "https://tiktok.com/@"],
+    ["telegram", "Telegram", "https://t.me/"], ["other", "Diğer", ""]
   ];
+  var EMAIL = /^[^\s@<>"?&#]+@[^\s@<>"?&#]+\.[^\s@<>"?&#]{2,}$/;
   // Yalnızca http(s) kabul edilir; "instagram.com/ad" yazılırsa https eklenir.
   function url(value) {
     var v = String(value || "").trim();
@@ -38,7 +42,21 @@
     return /^[1-9]\d{7,14}$/.test(n) ? n : "";
   }
   function icon(name) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + (ICONS[name] || ICONS.link) + '"/></svg>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + (ICONS[name === "gmail" ? "mail" : name] || ICONS.link) + '"/></svg>';
   }
-  window.YS_SOCIAL = { PLATFORMS: PLATFORMS, url: url, phone: phone, icon: icon };
+  function platform(id) {
+    return PLATFORMS.filter(function (p) { return p[0] === id; })[0] || PLATFORMS[PLATFORMS.length - 1];
+  }
+  // Hesabın tıklanınca açılacak adresi; geçersizse boş
+  function href(account) {
+    var p = platform(account.platform), v = String(account.value || "").trim();
+    if (p[0] === "gmail") { v = v.replace(/^mailto:/i, ""); return EMAIL.test(v) ? "mailto:" + v : ""; }
+    if (p[0] === "whatsapp") { var n = phone(v); return n ? "https://wa.me/" + n : ""; }
+    if (p[0] === "other" && EMAIL.test(v)) return "mailto:" + v;
+    if (p[2] && /^@[\w.\-]+$/.test(v)) return p[2] + v.slice(1);
+    var u = url(v);
+    if (!u && p[2] && /^[\w\-]+$/.test(v)) return p[2] + v;
+    return u;
+  }
+  window.YS_SOCIAL = { PLATFORMS: PLATFORMS, platform: platform, href: href, phone: phone, icon: icon };
 })();

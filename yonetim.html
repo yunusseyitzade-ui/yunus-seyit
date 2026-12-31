@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Yönetim paneli</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap{width:min(680px,100% - 20px);margin:20px auto;padding:24px 18px}.wrap h1{font-size:1.8rem;margin-bottom:8px}.wrap h2{font-size:1.15rem;margin-bottom:12px}
+    .wrap input[type=text],.wrap input[type=password],.wrap select{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0a1020;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+    .box{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:20px}
+    .acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .acc svg{width:24px;height:24px;fill:var(--a);flex:none}.acc div:first-of-type{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.acc small{display:block;color:var(--dim)}
+    .acc .btn{min-height:40px;padding:6px 14px}.acc.off svg,.acc.off div:first-of-type{opacity:.45}
+    .check-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+  </style>
+</head>
+<body>
+  <main class="wrap glass">
+    <h1>Yönetim paneli</h1>
+    <p class="form__status" id="msg" role="status" aria-live="polite"></p>
+
+    <form id="login" class="box" autocomplete="off">
+      <div class="field"><label for="token">GitHub erişim anahtarı</label><input id="token" type="password" autocomplete="off" spellcheck="false" required></div>
+      <label class="check-row"><input type="checkbox" id="remember"> Bu sekme kapanana kadar hatırla</label>
+      <button class="btn btn--primary" type="submit">Giriş yap</button>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="actions"><button type="button" class="btn btn--primary" id="add">+ Yeni hesap ekle</button><button type="button" class="btn" id="logout">Çıkış</button></div>
+      <form id="editor" class="box" hidden autocomplete="off">
+        <h2 id="editorTitle"></h2>
+        <div class="field"><label for="platform">Platform</label><select id="platform"></select></div>
+        <div class="field"><label for="name">Hesap adı veya e-posta adresi</label><input id="name" type="text" maxlength="80"></div>
+        <div class="field"><label for="value">Profil bağlantısı veya iletişim adresi</label><input id="value" type="text" maxlength="300"><small class="muted" id="hint"></small></div>
+        <label class="check-row"><input type="checkbox" id="active"> Aktif (sitede gösterilsin)</label>
+        <div class="actions"><button class="btn btn--primary" type="submit">Kaydet</button><button type="button" class="btn" id="cancel">Vazgeç</button></div>
+      </form>
+      <div class="box" id="list"></div>
+      <p class="muted">Değişiklikler sitede birkaç dakika içinde görünür. Pasif hesaplar sitede gizlenir, ancak herkese açık depo dosyasında durur; tamamen kaldırmak için silin.</p>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
