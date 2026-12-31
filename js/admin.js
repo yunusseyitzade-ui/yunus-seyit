@@ -5,7 +5,7 @@
   var API = "https://api.github.com/repos/" + REPO.owner + "/" + REPO.name;
   var FILE = API + "/contents/js/accounts.js";
   var HEAD = "/* Bu dosya yonetim.html paneli tarafından yazılır. Herkese açıktır: şifre veya gizli bilgi eklemeyin. */\nwindow.YS_ACCOUNTS = ";
-  var KEY = "ys-admin-token";
+  var IDLE_MS = 10 * 60 * 1000, idle = null;
   var token = "", sha = "", accounts = [], editing = null, busy = false;
   var $ = function (id) { return document.getElementById(id); };
   var HINTS = { gmail: "Örnek: ad@gmail.com", whatsapp: "Ülke koduyla numara: +90 5xx xxx xx xx (sitede herkese açık olur)", other: "Tam bağlantı veya e-posta adresi" };
@@ -107,23 +107,37 @@
     save(next, closeEditor);
   });
 
-  function login(value, remember) {
+  function login(value) {
     token = value; say("Kontrol ediliyor…", true);
-    api(API).then(function (repo) {
-      // Herkese açık depoyu herkes okuyabilir; panele yalnızca yazma yetkisi olan girebilir
+    // Yalnızca depo sahibinin, yazma yetkili anahtarı kabul edilir. Asıl koruma GitHub sunucusundadır.
+    api("https://api.github.com/user").then(function (user) {
+      if (String(user.login).toLowerCase() !== REPO.owner.toLowerCase()) { var e = new Error("sahip"); e.status = 403; throw e; }
+      return api(API);
+    }).then(function (repo) {
       if (!repo.permissions || !repo.permissions.push) { var e = new Error("yetki"); e.status = 403; throw e; }
       return load();
     }).then(function () {
-      if (remember) try { sessionStorage.setItem(KEY, token); } catch (err) { /* yoksay */ }
-      $("token").value = ""; $("login").hidden = true; $("panel").hidden = false; say("");
-    }).catch(function (e) { token = ""; try { sessionStorage.removeItem(KEY); } catch (err) { /* yoksay */ } say(explain(e), false); });
+      $("token").value = ""; $("login").hidden = true; $("panel").hidden = false; say(""); touch();
+    }).catch(function (e) {
+      token = "";
+      say(e.message === "sahip" ? "Bu panele yalnızca site sahibi girebilir." : explain(e), false);
+    });
   }
-  $("login").addEventListener("submit", function (e) { e.preventDefault(); login($("token").value.trim(), $("remember").checked); });
-  $("logout").onclick = function () {
-    token = ""; accounts = []; try { sessionStorage.removeItem(KEY); } catch (e) { /* yoksay */ }
-    closeEditor(); $("list").textContent = ""; $("panel").hidden = true; $("login").hidden = false; say("");
-  };
-  var saved = "";
-  try { saved = sessionStorage.getItem(KEY) || ""; } catch (e) { /* yoksay */ }
-  if (saved) login(saved, true);
+  function logout(message) {
+    token = ""; sha = ""; accounts = []; clearTimeout(idle);
+    closeEditor(); $("list").textContent = ""; $("token").value = ""; $("panel").hidden = true; $("login").hidden = false; say(message || "", true);
+  }
+  // Hareketsiz kalınca oturum kapanır
+  function touch() {
+    if (!token) return;
+    clearTimeout(idle);
+    idle = setTimeout(function () { logout("Güvenlik için oturum kapatıldı."); }, IDLE_MS);
+  }
+  ["pointerdown", "keydown", "input"].forEach(function (n) { document.addEventListener(n, touch, true); });
+  $("login").addEventListener("submit", function (e) { e.preventDefault(); login($("token").value.trim()); });
+  $("logout").onclick = function () { logout(""); };
+  // Sayfadan ayrılınca (geri tuşu önbelleği dahil) anahtar bellekte kalmasın
+  window.addEventListener("pagehide", function () { logout(""); });
+  // Panel başka bir sitenin içine gömülerek kullanılamaz
+  if (window.top !== window.self) document.body.textContent = "";
 })();
